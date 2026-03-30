@@ -1,5 +1,5 @@
 <h1 align="center">Hi 👋, I'm Omotayo Ibrahim</h1>
-<h3 align="center">A Frontend Developer and AI Chatbot Developer, committed to delivering exceptional user experiences through creativity and technology.</h3>
+<h3 align="center">A Frontend Web Developer, committed to delivering exceptional user experiences through creativity and technology.</h3>
 
 <p align="left"> <img src="https://komarev.com/ghpvc/?username=devsquality&label=Profile%20views&color=0e75b6&style=flat" alt="devsquality" /> </p>
 
