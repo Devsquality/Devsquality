@@ -1,17 +1,17 @@
 <h1 align="center">Hi 👋, I'm Omotayo Ibrahim</h1>
-<h3 align="center">A Frontend Web Developer, committed to delivering exceptional user experiences through creativity and technology.</h3>
+<h3 align="center">A Frontend Web Developer / Email Developer, committed to delivering exceptional user experiences through creativity and technology.</h3>
 
 <p align="left"> <img src="https://komarev.com/ghpvc/?username=devsquality&label=Profile%20views&color=0e75b6&style=flat" alt="devsquality" /> </p>
 
 <p align="left"> <a href="https://github.com/ryo-ma/github-profile-trophy"><img src="https://github-profile-trophy.vercel.app/?username=devsquality" alt="devsquality" /></a> </p>
 
-- 🔭 I’m currently working on [Web development and Cloud](github.com/Devsquality)
+- 🔭 I’m currently working on [Web development and Email Marketing ](github.com/Devsquality)
 
-- 🌱 I’m currently learning **Next.js and Python**
+- 🌱 I’m currently learning *React and Email Development**
 
-- 👯 I’m looking to collaborate on **Mobile development projects**
+- 👯 I’m looking to collaborate on **Web development projects**
 
-- 🤝 I’m looking for help with **Cloud native projects**
+- 🤝 I’m looking for help with **React-driven projects**
 
 - 👨‍💻 All of my projects are available at [github.com/Devsquality](github.com/Devsquality)
 
