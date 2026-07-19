@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Email Deliverability Remediation Report</title>
+  <style>
+    @media print {
+      body { margin: 0; }
+      .page-break { page-break-before: always; }
+    }
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      font-size: 11pt;
+      line-height: 1.45;
+      color: #1a1a1a;
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 24px 48px;
+    }
+    h1 {
+      font-size: 20pt;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: #111;
+    }
+    .meta {
+      font-size: 10pt;
+      color: #444;
+      margin-bottom: 28px;
+      border-bottom: 2px solid #2563eb;
+      padding-bottom: 16px;
+    }
+    .meta p { margin: 4px 0; }
+    .status {
+      display: inline-block;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-weight: 600;
+      font-size: 9pt;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+    h2 {
+      font-size: 13pt;
+      font-weight: 600;
+      color: #1e40af;
+      margin-top: 28px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 4px;
+    }
+    h3 {
+      font-size: 11pt;
+      font-weight: 600;
+      margin-top: 18px;
+      margin-bottom: 8px;
+    }
+    p { margin: 8px 0; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f3f4f6;
+      font-weight: 600;
+    }
+    ul { margin: 8px 0; padding-left: 22px; }
+    li { margin: 4px 0; }
+    a { color: #2563eb; text-decoration: none; }
+    .recommendation {
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 12px 16px;
+      margin-top: 20px;
+    }
+    .footer {
+      margin-top: 32px;
+      font-size: 9pt;
+      color: #6b7280;
+      border-top: 1px solid #e5e7eb;
+      padding-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Email Deliverability Remediation Report</h1>
+  <div class="meta">
+    <p><strong>Prepared for:</strong> Head of Department</p>
+    <p><strong>Prepared by:</strong> Email Development Team</p>
+    <p><strong>Date:</strong> 19 July 2026</p>
+    <span class="status">PRIORITY — Microsoft IP blocklist active</span>
+  </div>
+
+  <h2>Executive Summary</h2>
+  <p>One of our Mailjet sending IPs is on the Microsoft blocklist following approximately 10 spam trap hits in one week. Mailjet has initiated a delisting request; Microsoft will only proceed once we demonstrate improved list hygiene and sending practices.</p>
+  <p>Our CRM (managed by ITDEV) is the source of all Mailjet contacts. While double opt-in exists for new registrations, historical and inactive contacts continue to sync into Mailjet — the likely source of trap hits.</p>
+  <p>This report outlines a remediation plan the Email team can lead, with defined ITDEV dependencies. Monitoring covers all major mailbox providers, not Microsoft alone.</p>
+
+  <h2>Problem Statement</h2>
+  <table>
+    <tr><th>Item</th><th>Detail</th></tr>
+    <tr><td>Issue</td><td>Sending IP blacklisted by Microsoft (Outlook, Hotmail, Live)</td></tr>
+    <tr><td>Trigger</td><td>~10 spam trap hits in one week</td></tr>
+    <tr><td>Mailjet status</td><td>Delisting request submitted; pending our corrective actions</td></tr>
+    <tr><td>Business impact</td><td>Reduced or blocked delivery to Microsoft-domain recipients; risk to Gmail and other providers if hygiene is not fixed</td></tr>
+  </table>
+  <p><strong>Spam trap types:</strong> Pristine (anti-spam monitors), Recycled (abandoned addresses), Typo (e.g. gmal.com, hitmail.com).</p>
+
+  <h2>Root Cause Analysis</h2>
+  <ol>
+    <li>CRM → Mailjet sync pushes all contacts — including old, inactive, and pre–double-opt-in records.</li>
+    <li>Double opt-in protects new signups only — not historical CRM data.</li>
+    <li>No engagement-based filtering before sync — inactive addresses increase trap risk across all ISPs.</li>
+    <li>Suppression loop gap — unsubscribes, complaints, and bounces in Mailjet may not block re-sync from CRM.</li>
+  </ol>
+
+  <h2>Proposed Solution</h2>
+
+  <h3>Phase 1 — Email Team (Immediate, Days 1–3)</h3>
+  <p>Actions we can execute without CRM ownership:</p>
+  <table>
+    <tr><th>Action</th><th>Purpose</th></tr>
+    <tr><td>Pause marketing sends to affected domains</td><td>Stop further reputation damage</td></tr>
+    <tr><td>Audit Mailjet lists and segments</td><td>Identify current sendable audience</td></tr>
+    <tr><td>Export and run list validation</td><td>Remove invalid, typo, and high-risk addresses</td></tr>
+    <tr><td>Apply global suppressions in Mailjet</td><td>Unsubscribes, complainers, hard bounces</td></tr>
+    <tr><td>Remove inactive contacts (90+ days no engagement)</td><td>Reduce recycled-trap exposure</td></tr>
+    <tr><td>Resume sends to engaged-only segment</td><td>Low-volume sends to confirmed active recipients</td></tr>
+    <tr><td>Notify Mailjet that remediation has started</td><td>Supports delisting request with Microsoft</td></tr>
+  </table>
+  <p><strong>List validation services (recommended):</strong></p>
+  <ul>
+    <li>ZeroBounce — <a href="https://www.zerobounce.net/">zerobounce.net</a></li>
+    <li>NeverBounce — <a href="https://www.neverbounce.com/">neverbounce.com</a></li>
+    <li>BriteVerify (Validity) — <a href="https://www.validity.com/briteverify/">validity.com/briteverify</a></li>
+  </ul>
+  <p>Run validation on CRM/Mailjet exports before any campaign send.</p>
+
+  <h3>Phase 2 — ITDEV Coordination (Days 3–14)</h3>
+  <table>
+    <tr><th>Requirement</th><th>Detail</th></tr>
+    <tr><td>Sendable-only sync rule</td><td>Sync only if: double opt-in confirmed, not unsubscribed, not complained, not hard bounced</td></tr>
+    <tr><td>Engagement filter</td><td>Activity in last 90 days, or new opt-in within 14 days</td></tr>
+    <tr><td>Suppression feedback loop</td><td>Mailjet webhooks (bounce, unsub, spam) → CRM update → block re-sync</td></tr>
+    <tr><td>One-time historical purge</td><td>Remove non–double-opt-in and inactive records from Mailjet scope</td></tr>
+    <tr><td>Typo/invalid block at source</td><td>Reject bad domains at CRM registration and before sync</td></tr>
+  </table>
+  <p>Email team will provide: validation results, suppression lists, sync filter specification, and Mailjet webhook requirements.</p>
+
+  <h3>Phase 3 — Recovery &amp; Ongoing Monitoring (All Providers)</h3>
+  <table>
+    <tr><th>Action</th><th>Owner</th></tr>
+    <tr><td>Gradual volume ramp post-delist (engaged contacts only)</td><td>Email team</td></tr>
+    <tr><td>Pre-send validation on new list imports</td><td>Email team</td></tr>
+    <tr><td>Weekly deliverability review across ISPs</td><td>Email team</td></tr>
+    <tr><td>Monthly list hygiene audit</td><td>Email team</td></tr>
+    <tr><td>CRM sync rule enforcement</td><td>ITDEV</td></tr>
+  </table>
+
+  <h2>Deliverability Monitoring Toolkit</h2>
+  <p>Use the following tools to monitor sender reputation across Gmail, Microsoft, Yahoo, and other providers.</p>
+
+  <h3>By Mailbox Provider</h3>
+  <table>
+    <tr><th>Provider</th><th>Tool</th><th>What It Monitors</th><th>URL</th></tr>
+    <tr>
+      <td>Gmail / Google Workspace</td>
+      <td>Google Postmaster Tools</td>
+      <td>Domain reputation, spam rate, authentication, delivery errors</td>
+      <td><a href="https://postmaster.google.com/">postmaster.google.com</a></td>
+    </tr>
+    <tr>
+      <td>Microsoft (Outlook, Hotmail, Live)</td>
+      <td>Microsoft SNDS</td>
+      <td>IP reputation, complaint rate, spam trap hits, filter results</td>
+      <td><a href="https://sendersupport.olc.protection.outlook.com/snds/">SNDS Portal</a></td>
+    </tr>
+    <tr>
+      <td>Microsoft</td>
+      <td>Microsoft Delist Portal</td>
+      <td>IP block status and removal requests</td>
+      <td><a href="https://sender.office.com/">sender.office.com</a></td>
+    </tr>
+    <tr>
+      <td>Microsoft</td>
+      <td>JMRP (via SNDS)</td>
+      <td>Spam complaint feedback from Outlook users</td>
+      <td>Enrol via SNDS dashboard</td>
+    </tr>
+    <tr>
+      <td>Yahoo / AOL</td>
+      <td>Yahoo Sender Hub</td>
+      <td>Complaint feedback loop (CFL), sending performance</td>
+      <td><a href="https://senders.yahooinc.com/">senders.yahooinc.com</a></td>
+    </tr>
+    <tr>
+      <td>Apple (iCloud, me.com)</td>
+      <td>Apple Postmaster</td>
+      <td>IP and domain reputation for Apple Mail</td>
+      <td><a href="https://postmaster.apple.com/">postmaster.apple.com</a></td>
+    </tr>
+  </table>
+
+  <h3>Cross-Provider &amp; Infrastructure</h3>
+  <table>
+    <tr><th>Tool</th><th>What It Monitors</th><th>URL</th></tr>
+    <tr>
+      <td>MXToolbox Blacklist Check</td>
+      <td>IP/domain listings across 100+ global blocklists (Spamhaus, Barracuda, etc.)</td>
+      <td><a href="https://mxtoolbox.com/blacklists.aspx">mxtoolbox.com/blacklists.aspx</a></td>
+    </tr>
+    <tr>
+      <td>MXToolbox SuperTool</td>
+      <td>SPF, DKIM, DMARC, DNS, and blacklist lookups</td>
+      <td><a href="https://mxtoolbox.com/SuperTool.aspx">mxtoolbox.com/SuperTool.aspx</a></td>
+    </tr>
+    <tr>
+      <td>Mailjet Dashboard</td>
+      <td>Bounces, blocks, spam complaints, and campaign stats by provider</td>
+      <td>Mailjet Statistics (internal)</td>
+    </tr>
+    <tr>
+      <td>Mail-Tester</td>
+      <td>Pre-send spam score, authentication, and content checks</td>
+      <td><a href="https://www.mail-tester.com/">mail-tester.com</a></td>
+    </tr>
+    <tr>
+      <td>Google Check MX</td>
+      <td>SPF, DKIM, DMARC record validation</td>
+      <td><a href="https://toolbox.googleapps.com/apps/checkmx/">toolbox.googleapps.com/apps/checkmx</a></td>
+    </tr>
+    <tr>
+      <td>DMARC Analyzer / reporting</td>
+      <td>Authentication failures and alignment issues (all ISPs)</td>
+      <td>Via DMARC rua reports or tools such as <a href="https://dmarcian.com/">dmarcian.com</a></td>
+    </tr>
+  </table>
+
+  <h3>Recommended Monitoring Cadence</h3>
+  <table>
+    <tr><th>Frequency</th><th>Check</th></tr>
+    <tr><td>Daily (during recovery)</td><td>Mailjet bounces/blocks; Microsoft SNDS if IP access available</td></tr>
+    <tr><td>Weekly</td><td>Google Postmaster Tools; MXToolbox blacklist check; complaint rates</td></tr>
+    <tr><td>Monthly</td><td>Full list hygiene audit; Yahoo/Apple postmaster review; authentication health</td></tr>
+    <tr><td>Before each major send</td><td>Mail-Tester score; engaged-segment validation</td></tr>
+  </table>
+
+  <h2>Roles &amp; Responsibilities</h2>
+  <table>
+    <tr><th>Team</th><th>Responsibility</th></tr>
+    <tr><td>Email Development</td><td>List cleanup, validation, Mailjet suppressions, send management, cross-ISP monitoring, Mailjet liaison</td></tr>
+    <tr><td>ITDEV</td><td>CRM sync logic, suppression loop, registration validation, historical data cleanup</td></tr>
+    <tr><td>Mailjet Support</td><td>Delisting coordination with Microsoft</td></tr>
+  </table>
+
+  <h2>Timeline</h2>
+  <table>
+    <tr><th>Phase</th><th>Duration</th><th>Outcome</th></tr>
+    <tr><td>Phase 1 — Email team cleanup</td><td>Days 1–3</td><td>Lists cleaned; Mailjet notified; risky sends paused</td></tr>
+    <tr><td>Phase 2 — ITDEV sync changes</td><td>Days 3–14</td><td>CRM feeds only sendable contacts; suppression loop active</td></tr>
+    <tr><td>Phase 3 — Recovery</td><td>Days 7–21+</td><td>Microsoft delisting confirmed; gradual ramp with full-ISP monitoring</td></tr>
+  </table>
+
+  <h2>Expected Outcome</h2>
+  <ul>
+    <li>Microsoft mitigation request supported by documented corrective actions</li>
+    <li>Spam trap exposure reduced through validation and engagement filtering</li>
+    <li>Improved deliverability across Gmail, Microsoft, Yahoo, and other providers</li>
+    <li>Sustainable CRM → Mailjet pipeline that prevents recurrence</li>
+    <li>Clear ownership between Email team (execution) and ITDEV (sync architecture)</li>
+  </ul>
+
+  <div class="recommendation">
+    <strong>Recommendation:</strong> Approve immediate Phase 1 execution by the Email team and schedule a joint session with ITDEV to implement Phase 2 sync controls. Without CRM-side changes, list hygiene improvements in Mailjet alone will be temporary.
+  </div>
+
+  <div class="footer">
+  <p>Reference: <a href="https://www.mailjet.com/blog/deliverability/spam-traps/">Mailjet — Spam Traps</a></p>
+  <p>Email Development Team · July 2026</p>
+  </div>
+
+</body>
+</html>
